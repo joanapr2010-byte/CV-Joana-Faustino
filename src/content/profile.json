@@ -1,0 +1,78 @@
+{
+  "name": "Joana Faustino",
+  "kicker": "Controlo de Gestão · Análise Financeira · Gestão de Projetos",
+  "headlinePrefix": "Do controlo financeiro à",
+  "headlineHighlight": "execução estratégica",
+  "headlineSuffix": "de projetos.",
+  "summary": "Economista pela FEUC e Mestre em Gestão pelo ISCTE-IUL, com percurso sólido entre o controlo financeiro e orçamental, a coordenação de projetos de I&D e engenharia de software, a consultoria em compras públicas e a direção operacional.",
+  "portraitUrl": "/assets/joana-portrait.jpg",
+  "portraitSubtitle": "ISCTE-IUL · FEUC",
+  "cvPdfUrl": "/assets/Joana_Faustino_CV_ATS.pdf",
+  "email": "joanapr2010@gmail.com",
+  "phone": "912817229",
+  "phoneFormatted": "912 817 229",
+  "linkedinUrl": "https://www.linkedin.com/in/joana-patr%C3%ADcia-faustino/",
+  "aboutTitle": "Visão financeira aliada à prática operacional.",
+  "aboutParagraphs": [
+    "O meu percurso profissional combina rigor analítico com visão prática de negócio. Desde a consultoria internacional em compras públicas em Luanda e a direção integral do Five Senses Hostel durante cinco anos, até ao acompanhamento financeiro e operacional de projetos na Critical Software, o foco tem sido transformar informação financeira e operacional em decisões claras.",
+    "Mais recentemente, atuei como Controller Financeiro na ERSUC — assegurando o reporte ao conselho de administração, orçamento tri-anual em SAP e conformidade regulatória ERSAR e APA — e como Controller de Gestão no ISISE-UC, na gestão administrativa e financeira de projetos de I&D financiados pelo PRR e pelo Horizonte Europa."
+  ],
+  "proofStrip": [
+    {
+      "value": "2015 — 2025",
+      "label": "Experiência contínua em gestão, finanças e PMO"
+    },
+    {
+      "value": "5 Setores",
+      "label": "I&D, Ambiente, Tecnologia, Hotelaria e Consultoria"
+    },
+    {
+      "value": "SAP · Power BI · SQL",
+      "label": "Ferramentas de controlo, reporting e analítica"
+    },
+    {
+      "value": "Inglês C1",
+      "label": "Comunicação com clientes e stakeholders internacionais"
+    }
+  ],
+  "focusPillars": [
+    {
+      "number": "01",
+      "title": "Controlo de Gestão & Orçamental",
+      "summary": "Preparação e análise de orçamentos tri-anuais em SAP, monitorização de KPIs financeiros, análise P&L e conformidade legal com regulamentos ERSAR e APA."
+    },
+    {
+      "number": "02",
+      "title": "Gestão de Projetos & PMO",
+      "summary": "Controlo de prazos, scope, custos, receitas e targets; criação de schedules com análise preditiva de impactos financeiros e reporte a clientes."
+    },
+    {
+      "number": "03",
+      "title": "Projetos de I&D & Financiamento",
+      "summary": "Gestão administrativa e financeira de projetos europeus e nacionais (PRR e Horizonte Europa) com reporte na plataforma UCgest."
+    },
+    {
+      "number": "04",
+      "title": "Liderança & Operações",
+      "summary": "Direção comercial e operacional, coordenação e formação de equipas, negociação com fornecedores e gestão de compras públicas."
+    }
+  ],
+  "additionalInfo": [
+    {
+      "label": "Afiliações Profissionais",
+      "value": "Ex-membro do Grupo BNI Top Negócios Coimbra"
+    },
+    {
+      "label": "Associativismo",
+      "value": "Membro de núcleos estudantis (Núcleo de Estudantes de Economia 2008; Direção-Geral da AAC 2006-2007)"
+    },
+    {
+      "label": "Formação Específica",
+      "value": "Curso de Alojamento Local (AL) – Escola de Hotelaria e Turismo de Coimbra"
+    },
+    {
+      "label": "Carta de Condução",
+      "value": "Categoria B"
+    }
+  ]
+}

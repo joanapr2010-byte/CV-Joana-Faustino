@@ -1,0 +1,318 @@
+media:
+  input: public/assets
+  output: /assets
+  categories: [image, document]
+
+content:
+  - name: profile
+    label: Perfil, Apresentação e Contactos
+    type: file
+    path: src/content/profile.json
+    fields:
+      - name: name
+        label: Nome completo
+        type: string
+        required: true
+      - name: kicker
+        label: Profissão / Especialidades (subtítulo inicial)
+        type: string
+        required: true
+      - name: headlinePrefix
+        label: Título Hero — Início
+        type: string
+      - name: headlineHighlight
+        label: Título Hero — Destaque (itálico)
+        type: string
+      - name: headlineSuffix
+        label: Título Hero — Fim
+        type: string
+      - name: summary
+        label: Resumo inicial (Hero e CV ATS)
+        type: text
+        required: true
+      - name: portraitUrl
+        label: Fotografia de perfil
+        type: image
+      - name: portraitSubtitle
+        label: Legenda da fotografia
+        type: string
+      - name: cvPdfUrl
+        label: Ficheiro CV (PDF)
+        type: file
+        options:
+          extensions: [pdf]
+      - name: email
+        label: Email de contacto
+        type: string
+        required: true
+      - name: phone
+        label: Telefone (apenas dígitos)
+        type: string
+      - name: phoneFormatted
+        label: Telefone formatado
+        type: string
+      - name: linkedinUrl
+        label: URL do LinkedIn
+        type: string
+      - name: aboutTitle
+        label: Título da secção Sobre mim
+        type: string
+      - name: aboutParagraphs
+        label: Parágrafos Sobre mim
+        type: text
+        list: true
+      - name: proofStrip
+        label: Indicadores em destaque (Hero)
+        type: object
+        list: true
+        fields:
+          - name: value
+            label: Valor / Destaque
+            type: string
+            required: true
+          - name: label
+            label: Descrição
+            type: string
+            required: true
+      - name: focusPillars
+        label: Áreas de atuação (Sobre mim)
+        type: object
+        list: true
+        fields:
+          - name: number
+            label: Número (ex. 01)
+            type: string
+          - name: title
+            label: Título
+            type: string
+            required: true
+          - name: summary
+            label: Descrição
+            type: text
+            required: true
+      - name: additionalInfo
+        label: Informações adicionais e afiliações
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Rótulo
+            type: string
+            required: true
+          - name: value
+            label: Valor
+            type: string
+            required: true
+
+  - name: experience
+    label: Experiência Profissional
+    type: file
+    path: src/content/experience.json
+    fields:
+      - name: items
+        label: Funções desempenhadas
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: Identificador único
+            type: string
+            required: true
+          - name: role
+            label: Cargo / Função
+            type: string
+            required: true
+          - name: organization
+            label: Organização / Empresa
+            type: string
+            required: true
+          - name: organizationDetail
+            label: Detalhe da organização (opcional)
+            type: string
+          - name: period
+            label: Período
+            type: string
+            required: true
+          - name: category
+            label: Categoria de filtro
+            type: select
+            options:
+              values:
+                - value: financas
+                  label: Controlo & Finanças
+                - value: projetos
+                  label: Projetos & Consultoria
+                - value: direcao
+                  label: Direção & Operações
+          - name: categoryLabel
+            label: Rótulo da categoria
+            type: string
+            required: true
+          - name: highlights
+            label: Principais responsabilidades e resultados
+            type: string
+            list: true
+          - name: toolsOrContext
+            label: Ferramentas ou contexto
+            type: string
+            list: true
+
+  - name: education
+    label: Formação Académica e Certificações
+    type: file
+    path: src/content/education.json
+    fields:
+      - name: academic
+        label: Habilitações Académicas
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: Identificador único
+            type: string
+            required: true
+          - name: degree
+            label: Grau / Curso
+            type: string
+            required: true
+          - name: institution
+            label: Instituição
+            type: string
+            required: true
+          - name: date
+            label: Data de conclusão
+            type: string
+            required: true
+          - name: details
+            label: Notas e detalhes
+            type: string
+            list: true
+      - name: certifications
+        label: Certificações e Formações (por área)
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: Identificador da área
+            type: string
+            required: true
+          - name: category
+            label: Nome da área
+            type: string
+            required: true
+          - name: items
+            label: Formações
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Nome da formação / certificação
+                type: string
+                required: true
+              - name: detail
+                label: Entidade ou carga horária (opcional)
+                type: string
+              - name: year
+                label: Ano
+                type: string
+                required: true
+
+  - name: skills
+    label: Competências
+    type: file
+    path: src/content/skills.json
+    fields:
+      - name: hardSkills
+        label: Hard Skills
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Competência
+            type: string
+            required: true
+          - name: context
+            label: Contexto de aplicação
+            type: string
+            required: true
+          - name: iconName
+            label: Ícone
+            type: select
+            options:
+              values:
+                - value: spreadsheet
+                  label: Folha de Cálculo (Excel)
+                - value: database
+                  label: Base de Dados / SQL / BI
+                - value: layers
+                  label: Sistemas / ERP / SAP
+                - value: calendar
+                  label: Planeamento / Project
+                - value: globe
+                  label: Idiomas / Internacional
+                - value: chart
+                  label: KPIs / Métricas
+                - value: file
+                  label: Análise / Reporting
+      - name: softSkills
+        label: Soft Skills
+        type: object
+        list: true
+        fields:
+          - name: index
+            label: Número (ex. 01)
+            type: string
+            required: true
+          - name: name
+            label: Competência
+            type: string
+            required: true
+          - name: description
+            label: Descrição
+            type: text
+            required: true
+
+  - name: projects
+    label: Projetos
+    type: file
+    path: src/content/projects.json
+    fields:
+      - name: sectionTitle
+        label: Subtítulo da secção
+        type: string
+      - name: sectionHeading
+        label: Título da secção
+        type: string
+      - name: items
+        label: Lista de projetos (deixar vazio se não aplicável)
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: Identificador
+            type: string
+            required: true
+          - name: title
+            label: Título do projeto
+            type: string
+            required: true
+          - name: organization
+            label: Organização / Contexto
+            type: string
+          - name: period
+            label: Período / Ano
+            type: string
+          - name: summary
+            label: Descrição
+            type: text
+            required: true
+          - name: image
+            label: Imagem do projeto
+            type: image
+          - name: url
+            label: Ligação externa (opcional)
+            type: string
+          - name: tags
+            label: Áreas / Palavras-chave
+            type: string
+            list: true

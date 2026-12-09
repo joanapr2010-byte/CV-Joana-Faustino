@@ -1,0 +1,60 @@
+{
+  "academic": [
+    {
+      "id": "mestrado-iscte",
+      "degree": "Mestrado em Gestão",
+      "institution": "ISCTE-IUL (Lisboa)",
+      "date": "12/2013",
+      "details": [
+        "Dissertação final: “Gestão de Operações nos Serviços na Companhia Aérea White Airways: Caso de Estudo Pedagógico”"
+      ]
+    },
+    {
+      "id": "licenciatura-feuc",
+      "degree": "Licenciatura em Economia",
+      "institution": "Universidade de Coimbra (FEUC)",
+      "date": "06/2011",
+      "details": [
+        "Programa de Mobilidade para o Brasil (um semestre na UFSC em 2009)",
+        "Estágio Voluntário no Banco Santander Totta, Celas Coimbra"
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "id": "dados",
+      "category": "Dados e Analítica",
+      "items": [
+        { "title": "Ciência de Dados e Inteligência Analítica", "detail": "300h", "year": "2026" },
+        { "title": "SQL – Bases e Fundamentos", "detail": "", "year": "2025" },
+        { "title": "Power BI", "detail": "", "year": "2025" },
+        { "title": "Folha de Cálculo (Funcionalidades Avançadas)", "detail": "", "year": "2021" }
+      ]
+    },
+    {
+      "id": "projetos-qualidade",
+      "category": "Gestão de Projetos e Qualidade",
+      "items": [
+        { "title": "ISTQB Certified Tester Foundation Level (CTFL)", "detail": "", "year": "2024" },
+        { "title": "Auditorias a Sistemas de Gestão", "detail": "", "year": "2022" },
+        { "title": "Gestão de Projetos", "detail": "WINNING Consulting", "year": "2021" }
+      ]
+    },
+    {
+      "id": "gestao-especializada",
+      "category": "Gestão Especializada",
+      "items": [
+        { "title": "Desenvolvimento de Bases de Dados", "detail": "", "year": "2022" },
+        { "title": "Controlo de Gestão", "detail": "APEU-FEUC", "year": "2021" }
+      ]
+    },
+    {
+      "id": "relacionais",
+      "category": "Competências Relacionais",
+      "items": [
+        { "title": "Gestão de Equipas", "detail": "", "year": "2022" },
+        { "title": "Gestão do Stress no Local de Trabalho", "detail": "", "year": "2021" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "hardSkills": [
+    {
+      "name": "Excel avançado",
+      "context": "Modelação financeira, análise P&L e reporting de indicadores",
+      "iconName": "spreadsheet"
+    },
+    {
+      "name": "Power BI e SQL iniciação",
+      "context": "Visualização de dados, consultas estruturadas e inteligência analítica",
+      "iconName": "database"
+    },
+    {
+      "name": "SAP e ERPs (área de TI)",
+      "context": "Preparação orçamental e acompanhamento financeiro empresarial",
+      "iconName": "layers"
+    },
+    {
+      "name": "Microsoft Project",
+      "context": "Planeamento estratégico, criação de schedules e controlo de prazos",
+      "iconName": "calendar"
+    },
+    {
+      "name": "Inglês C1",
+      "context": "Comunicação fluente em contextos internacionais, I&D e reporte a cliente",
+      "iconName": "globe"
+    },
+    {
+      "name": "Definição e Monitorização de KPIs",
+      "context": "Validação de métricas financeiras e operacionais para decisão",
+      "iconName": "chart"
+    },
+    {
+      "name": "Análise Financeira e Reporting",
+      "context": "Relatórios para conselho de administração, cliente e entidades reguladoras",
+      "iconName": "file"
+    }
+  ],
+  "softSkills": [
+    {
+      "index": "01",
+      "name": "Melhoria contínua",
+      "description": "Revisão sistemática de processos, qualidade de reporte e ferramentas de controlo."
+    },
+    {
+      "index": "02",
+      "name": "Planeamento estratégico",
+      "description": "Antecipação de desvios, criação de schedules e avaliação preditiva de impactos financeiros."
+    },
+    {
+      "index": "03",
+      "name": "Adaptabilidade e Liderança",
+      "description": "Transição eficaz entre setores distintos com coordenação e formação de equipas."
+    },
+    {
+      "index": "04",
+      "name": "Colaboração com stakeholders",
+      "description": "Alinhamento claro entre equipas técnicas, conselhos de administração, clientes e reguladores."
+    },
+    {
+      "index": "05",
+      "name": "Organização e Método",
+      "description": "Rigor documental e financeiro em ambientes regulados e projetos multi-financiamento."
+    },
+    {
+      "index": "06",
+      "name": "Proatividade e Autonomia",
+      "description": "Capacidade de estruturar processos de raiz e assumir responsabilidade direta por resultados."
+    }
+  ]
+}

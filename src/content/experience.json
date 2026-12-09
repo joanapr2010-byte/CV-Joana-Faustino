@@ -1,0 +1,81 @@
+{
+  "items": [
+    {
+      "id": "isise-uc",
+      "role": "Controller de Gestão",
+      "organization": "ISISE-UC",
+      "organizationDetail": "Institute for Sustainability and Innovation in Structural Engineering",
+      "period": "Junho 2025 – Dezembro 2025",
+      "category": "financas",
+      "categoryLabel": "Controlo & Finanças",
+      "highlights": [
+        "Gestão administrativa e financeira de projetos de I&D (PRR e Horizonte Europa)",
+        "Apoio e controlo da gestão e reporte de projetos (Plataforma UCgest)",
+        "Organização logística de eventos e atividades científicas"
+      ],
+      "toolsOrContext": ["PRR", "Horizonte Europa", "UCgest", "I&D"]
+    },
+    {
+      "id": "ersuc",
+      "role": "Controller Financeiro",
+      "organization": "ERSUC",
+      "organizationDetail": "Empresa de tratamento e valorização de resíduos sólidos urbanos",
+      "period": "Outubro 2024 – Junho 2025",
+      "category": "financas",
+      "categoryLabel": "Controlo & Finanças",
+      "highlights": [
+        "Validar e monitorizar os KPIs financeiros, garantindo a precisão e preparando relatórios financeiros e operacionais para o conselho de administração",
+        "Utilização de ferramentas como o SAP para contribuir na preparação e análise do orçamento tri-anual",
+        "Assegurar a conformidade com os regulamentos da ERSAR e da APA nos relatórios elaborados, alinhando-os com os padrões legais e ambientais"
+      ],
+      "toolsOrContext": ["SAP", "KPIs Financeiros", "Orçamento Tri-anual", "ERSAR & APA"]
+    },
+    {
+      "id": "critical-software",
+      "role": "Project Management Assistant",
+      "organization": "Critical Software",
+      "organizationDetail": "",
+      "period": "Setembro 2020 – Outubro 2024",
+      "category": "projetos",
+      "categoryLabel": "Projetos & Consultoria",
+      "highlights": [
+        "Gestão operacional no controlo de prazos, scope e qualidade; financeira com análise e controlo de custos, receitas e targets",
+        "Planeamento estratégico na criação de schedules com análise preditiva de impactos financeiros",
+        "Reporting de performance com a elaboração de métricas de desempenho e de progresso para análise interna e cliente",
+        "Utilização das ferramentas e modelos necessários para acompanhamento e controlo do projeto"
+      ],
+      "toolsOrContext": ["PMO", "Controlo de Custos & Receitas", "Schedules", "Reporting"]
+    },
+    {
+      "id": "five-senses-hostel",
+      "role": "Gerente",
+      "organization": "Five Senses Hostel",
+      "organizationDetail": "",
+      "period": "Setembro 2015 – Outubro 2020",
+      "category": "direcao",
+      "categoryLabel": "Direção & Operações",
+      "highlights": [
+        "Gestão do orçamento e análise P&L",
+        "Estratégia comercial e de marketing",
+        "Assegurar as melhores práticas na relação com o cliente, maximizando a sua satisfação",
+        "Gestão de pessoas (coordenação e formação do staff e negociação com fornecedores)"
+      ],
+      "toolsOrContext": ["Análise P&L", "Estratégia Comercial", "Gestão de Equipas", "Fornecedores"]
+    },
+    {
+      "id": "lbc-luanda",
+      "role": "Consultora",
+      "organization": "Leadership Business Consulting",
+      "organizationDetail": "Inov Contact Luanda",
+      "period": "Fevereiro 2015 – Agosto 2015",
+      "category": "projetos",
+      "categoryLabel": "Projetos & Consultoria",
+      "highlights": [
+        "Consultoria em Compras Públicas (nomeadamente Ministério da Indústria)",
+        "Elaboração de todo o processo de aquisição pública no GEPE (Gabinete de Estatística) e IANORQ (Instituto de Normalização e Qualidade)",
+        "Apoio nos projetos da INACOM e UNITEL"
+      ],
+      "toolsOrContext": ["Compras Públicas", "GEPE & IANORQ", "INACOM & UNITEL"]
+    }
+  ]
+}
