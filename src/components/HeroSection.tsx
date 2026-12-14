@@ -9,11 +9,13 @@ import {
   BarChart3,
   Globe2,
   Compass,
+  Globe,
 } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { MagneticDotGrid } from './MagneticDotGrid';
-import { profileInfo, proofStrip } from '../data/cvData';
+import { getCvData } from '../data/cvData';
 import { downloadAtsCvPdf } from '../utils/generateAtsCv';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const proofAccentBorder = [
   'border-[#FF8360]/45',
@@ -47,6 +49,8 @@ export function HeroSection() {
   const [imgFailed, setImgFailed] = useState(false);
   const [cvDownloaded, setCvDownloaded] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+  const { lang, setLang, t } = useLanguage();
+  const { profileInfo, proofStrip } = getCvData(lang);
 
   const heroEnter = prefersReducedMotion
     ? {}
@@ -74,7 +78,7 @@ export function HeroSection() {
   return (
     <section
       id="inicio"
-      className="relative overflow-hidden bg-[#111918] text-white pt-10 pb-14 md:pt-16 md:pb-20 border-b border-white/10"
+      className="relative overflow-hidden bg-[#111918] text-white pt-6 pb-14 md:pt-10 md:pb-20 border-b border-white/10"
     >
       {/* Interactive Magnetic Dot Grid + Constellation + Cursor Spotlight + Click Ripples */}
       <MagneticDotGrid variant="dark" />
@@ -86,6 +90,49 @@ export function HeroSection() {
       />
 
       <div className="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-8">
+        {/* Top Utility Row: Kicker + Unmistakable PT / EN Language Switcher */}
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 md:pb-8">
+          <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-normal text-[#3CDBD3] tracking-wide">
+            <Compass className="w-4 h-4 shrink-0" />
+            <span>{profileInfo.kicker}</span>
+          </div>
+
+          <div
+            role="group"
+            aria-label={t.nav.langSwitchAria}
+            className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#182523]/95 border border-white/15 shrink-0"
+          >
+            <span className="inline-flex items-center gap-1.5 px-2.5 text-xs text-[#C5D0CD]">
+              <Globe className="w-3.5 h-3.5 text-[#3CDBD3]" />
+              <span className="hidden sm:inline">{t.nav.langLabel}:</span>
+            </span>
+            <button
+              type="button"
+              onClick={() => setLang('pt')}
+              aria-pressed={lang === 'pt'}
+              className={`min-h-[34px] px-3 py-1 text-xs font-medium rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3CDBD3] ${
+                lang === 'pt'
+                  ? 'bg-[#FF8360] text-[#111918]'
+                  : 'text-[#C5D0CD] hover:text-white hover:bg-white/5'
+              }`}
+            >
+              PT · Português
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang('en')}
+              aria-pressed={lang === 'en'}
+              className={`min-h-[34px] px-3 py-1 text-xs font-medium rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3CDBD3] ${
+                lang === 'en'
+                  ? 'bg-[#3CDBD3] text-[#111918]'
+                  : 'text-[#C5D0CD] hover:text-white hover:bg-white/5'
+              }`}
+            >
+              EN · English
+            </button>
+          </div>
+        </div>
+
         {/* Split-Screen Editorial Hero */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: High-Impact Elegant Typographic Hierarchy */}
@@ -94,11 +141,6 @@ export function HeroSection() {
             className="lg:col-span-7 flex flex-col justify-between py-2 min-w-0"
           >
             <div>
-              <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-normal text-[#3CDBD3] tracking-wide mb-5">
-                <Compass className="w-4 h-4 shrink-0" />
-                <span>{profileInfo.kicker}</span>
-              </div>
-
               <h1 className="font-display text-[clamp(2.45rem,4.9vw,4.35rem)] leading-[1.08] font-normal tracking-tight text-white text-balance mb-6">
                 {profileInfo.headlinePrefix}{' '}
                 {profileInfo.headlineHighlight && (
@@ -121,15 +163,15 @@ export function HeroSection() {
                 }}
                 className="group inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 text-sm font-medium text-[#111918] bg-[#FF8360] hover:bg-[#3CDBD3] rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3CDBD3]"
               >
-                <span>Entrar em contacto</span>
+                <span>{t.hero.contactBtn}</span>
                 <ArrowDownRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
               </a>
 
               <a
                 href={profileInfo.cvPdfUrl}
-                download="Joana_Faustino_CV_ATS.pdf"
+                download={t.ats.filename}
                 onClick={(e) => {
-                  if (downloadAtsCvPdf()) {
+                  if (downloadAtsCvPdf(lang)) {
                     e.preventDefault();
                     setCvDownloaded(true);
                     window.setTimeout(() => setCvDownloaded(false), 2600);
@@ -140,12 +182,12 @@ export function HeroSection() {
                 {cvDownloaded ? (
                   <>
                     <Check className="w-4 h-4 text-[#7DCE82]" />
-                    <span>CV ATS descarregado</span>
+                    <span>{t.hero.downloadedCvBtn}</span>
                   </>
                 ) : (
                   <>
                     <Download className="w-4 h-4" />
-                    <span>Descarregar CV (ATS · PDF)</span>
+                    <span>{t.hero.downloadCvBtn}</span>
                   </>
                 )}
               </a>
@@ -166,7 +208,7 @@ export function HeroSection() {
                 {!imgFailed ? (
                   <img
                     src={profileInfo.portraitUrl}
-                    alt={`Retrato profissional de ${profileInfo.name}`}
+                    alt={`${t.hero.portraitAltPrefix} ${profileInfo.name}`}
                     referrerPolicy="no-referrer"
                     onError={() => setImgFailed(true)}
                     className="w-full h-full object-contain transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
@@ -175,9 +217,7 @@ export function HeroSection() {
                   <div className="w-full h-full flex flex-col items-center justify-center bg-[#111918] text-white p-8 text-center">
                     <User className="w-14 h-14 mb-3 text-[#3CDBD3]" />
                     <span className="font-display text-2xl font-normal">{profileInfo.name}</span>
-                    <span className="text-xs text-[#E8E288] mt-1">
-                      {profileInfo.kicker}
-                    </span>
+                    <span className="text-xs text-[#E8E288] mt-1">{profileInfo.kicker}</span>
                   </div>
                 )}
 

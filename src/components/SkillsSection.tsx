@@ -17,7 +17,8 @@ import {
 } from 'lucide-react';
 import { Reveal } from './MotionPrimitives';
 import { InteractiveCard } from './InteractiveCard';
-import { hardSkills, softSkills, HardSkillItem } from '../data/cvData';
+import { getCvData, HardSkillItem } from '../data/cvData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const skillAccentPalette: ('coral' | 'aqua' | 'sage' | 'citron')[] = [
   'coral',
@@ -72,6 +73,9 @@ function renderSoftSkillIcon(index: number) {
 }
 
 export function SkillsSection() {
+  const { lang, t } = useLanguage();
+  const { hardSkills, softSkills } = getCvData(lang);
+
   return (
     <section id="competencias" className="py-16 md:py-24 bg-[#F8F7F3] border-b border-[#E0E3DD]">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
@@ -79,10 +83,10 @@ export function SkillsSection() {
           <div className="max-w-2xl mb-12">
             <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#1B6B65] tracking-wide mb-2">
               <CheckCircle2 className="w-4 h-4" />
-              <span>Competências</span>
+              <span>{t.skills.sectionLabel}</span>
             </div>
             <h2 className="font-display text-3xl sm:text-[2.55rem] leading-[1.12] font-normal tracking-tight text-[#111918] text-balance">
-              Domínio técnico e capacidade de articulação estratégica.
+              {t.skills.heading}
             </h2>
           </div>
         </Reveal>
@@ -93,7 +97,7 @@ export function SkillsSection() {
             <Reveal>
               <div className="flex items-center gap-2 text-base font-medium text-[#111918] mb-5 pb-3 border-b border-[#E0E3DD]">
                 <Wrench className="w-4 h-4 text-[#C24D2D]" />
-                <h3>Hard Skills</h3>
+                <h3>{t.skills.hardTitle}</h3>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {hardSkills.map((skill, idx) => (
@@ -128,7 +132,7 @@ export function SkillsSection() {
             <Reveal delay={0.08}>
               <div className="flex items-center gap-2 text-base font-medium text-[#111918] mb-5 pb-3 border-b border-[#E0E3DD]">
                 <Users className="w-4 h-4 text-[#1B6B65]" />
-                <h3>Soft Skills</h3>
+                <h3>{t.skills.softTitle}</h3>
               </div>
               <div className="bg-white border border-[#E0E3DD] rounded-xl divide-y divide-[#E0E3DD]">
                 {softSkills.map((skill, idx) => (

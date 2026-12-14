@@ -12,16 +12,10 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { Reveal } from './MotionPrimitives';
-import { experiences, ExperienceItem } from '../data/cvData';
+import { getCvData, ExperienceItem } from '../data/cvData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 type FilterType = 'todos' | ExperienceItem['category'];
-
-const filterOptions: { id: FilterType; label: string }[] = [
-  { id: 'todos', label: 'Todas as funções' },
-  { id: 'financas', label: 'Controlo & Finanças' },
-  { id: 'projetos', label: 'Projetos & Consultoria' },
-  { id: 'direcao', label: 'Direção & Operações' },
-];
 
 const categoryMarkerClass: Record<ExperienceItem['category'], string> = {
   financas: 'bg-[#3CDBD3]',
@@ -61,6 +55,15 @@ export function ExperienceSection() {
     'lbc-luanda': true,
   });
   const prefersReducedMotion = useReducedMotion();
+  const { lang, t } = useLanguage();
+  const { experiences } = getCvData(lang);
+
+  const filterOptions: { id: FilterType; label: string }[] = [
+    { id: 'todos', label: t.experience.filters.todos },
+    { id: 'financas', label: t.experience.filters.financas },
+    { id: 'projetos', label: t.experience.filters.projetos },
+    { id: 'direcao', label: t.experience.filters.direcao },
+  ];
 
   const filteredExperiences =
     activeFilter === 'todos'
@@ -82,17 +85,17 @@ export function ExperienceSection() {
             <div>
               <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#C24D2D] tracking-wide mb-2">
                 <Briefcase className="w-4 h-4" />
-                <span>Experiência Profissional</span>
+                <span>{t.experience.sectionLabel}</span>
               </div>
               <h2 className="font-display text-3xl sm:text-[2.55rem] leading-[1.12] font-normal tracking-tight text-[#111918] text-balance">
-                Percurso contínuo em cinco organizações.
+                {t.experience.heading}
               </h2>
             </div>
 
             {/* Interactive Filter Controls */}
             <div
               role="group"
-              aria-label="Filtrar experiência por área"
+              aria-label={t.experience.filterAriaLabel}
               className="flex flex-wrap items-center gap-1.5 p-1.5 bg-[#F4F5F2] border border-[#E0E3DD] rounded-lg self-start lg:self-auto w-full lg:w-auto"
             >
               {filterOptions.map((option) => {

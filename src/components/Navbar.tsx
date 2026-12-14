@@ -1,19 +1,22 @@
 import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
-import { profileInfo, projects } from '../data/cvData';
-
-const navLinks = [
-  { href: '#sobre', label: 'Sobre mim' },
-  { href: '#experiencia', label: 'Experiência' },
-  { href: '#formacao', label: 'Formação' },
-  { href: '#competencias', label: 'Competências' },
-  ...(projects.length > 0 ? [{ href: '#projetos', label: 'Projetos' }] : []),
-  { href: '#contactos', label: 'Contactos' },
-];
+import { Menu, X, Globe } from 'lucide-react';
+import { getCvData } from '../data/cvData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { lang, setLang, t } = useLanguage();
+  const { profileInfo, projects } = getCvData(lang);
+
+  const navLinks = [
+    { href: '#sobre', label: t.nav.about },
+    { href: '#experiencia', label: t.nav.experience },
+    { href: '#formacao', label: t.nav.education },
+    { href: '#competencias', label: t.nav.skills },
+    ...(projects.length > 0 ? [{ href: '#projetos', label: t.nav.projects }] : []),
+    { href: '#contactos', label: t.nav.contact },
+  ];
 
   useEffect(() => {
     const onScroll = () => {
@@ -53,9 +56,9 @@ export function Navbar() {
           {profileInfo.name}
         </a>
 
-        {/* Zone 2: 5 clean single-line text navigation links */}
+        {/* Zone 2: Clean single-line text navigation links */}
         <nav
-          aria-label="Navegação principal"
+          aria-label={t.nav.mainNavAria}
           className="hidden md:flex items-center gap-7 text-sm font-normal text-[#C5D0CD]"
         >
           {navLinks.map((link) => (
@@ -83,14 +86,14 @@ export function Navbar() {
             }}
             className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-[#111918] bg-[#FF8360] hover:bg-[#3CDBD3] transition-colors duration-150 rounded-md whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3CDBD3]"
           >
-            Contactar
+            {t.nav.contactCta}
           </a>
 
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
-            aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
+            aria-label={mobileMenuOpen ? t.nav.closeMenu : t.nav.openMenu}
             className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-md border border-white/15 bg-[#182523] text-white hover:border-[#3CDBD3]/60 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3CDBD3]"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -101,7 +104,7 @@ export function Navbar() {
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
         <nav
-          aria-label="Navegação móvel"
+          aria-label={t.nav.mobileNavAria}
           className="md:hidden border-t border-white/10 bg-[#111918] px-5 py-4 space-y-1"
         >
           {navLinks.map((link) => (
@@ -117,7 +120,39 @@ export function Navbar() {
               {link.label}
             </a>
           ))}
-          <div className="pt-3">
+
+          <div className="pt-3 flex items-center justify-between gap-3 border-t border-white/10">
+            <span className="inline-flex items-center gap-2 text-xs text-[#C5D0CD]">
+              <Globe className="w-4 h-4 text-[#3CDBD3]" />
+              <span>{t.nav.langLabel}</span>
+            </span>
+            <div
+              role="group"
+              aria-label={t.nav.langSwitchAria}
+              className="inline-flex items-center gap-1 p-1 rounded-md bg-[#182523] border border-white/15"
+            >
+              <button
+                type="button"
+                onClick={() => setLang('pt')}
+                className={`min-h-[36px] px-3 text-xs font-medium rounded transition-colors ${
+                  lang === 'pt' ? 'bg-[#3CDBD3] text-[#111918]' : 'text-[#C5D0CD] hover:text-white'
+                }`}
+              >
+                PT
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang('en')}
+                className={`min-h-[36px] px-3 text-xs font-medium rounded transition-colors ${
+                  lang === 'en' ? 'bg-[#3CDBD3] text-[#111918]' : 'text-[#C5D0CD] hover:text-white'
+                }`}
+              >
+                EN
+              </button>
+            </div>
+          </div>
+
+          <div className="pt-2">
             <a
               href="#contactos"
               onClick={(e) => {
@@ -126,7 +161,7 @@ export function Navbar() {
               }}
               className="w-full inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 text-sm font-semibold text-[#111918] bg-[#FF8360] hover:bg-[#3CDBD3] rounded-md transition-colors duration-150"
             >
-              Contactar
+              {t.nav.contactCta}
             </a>
           </div>
         </nav>

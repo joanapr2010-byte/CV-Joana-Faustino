@@ -1,0 +1,60 @@
+{
+  "academic": [
+    {
+      "id": "mestrado-iscte",
+      "degree": "Master's in Management",
+      "institution": "ISCTE-IUL (Lisbon)",
+      "date": "12/2013",
+      "details": [
+        "Final dissertation: “Service Operations Management at White Airways: A Pedagogical Case Study”"
+      ]
+    },
+    {
+      "id": "licenciatura-feuc",
+      "degree": "Bachelor's in Economics",
+      "institution": "University of Coimbra (FEUC)",
+      "date": "06/2011",
+      "details": [
+        "Exchange Mobility Program to Brazil (one semester at UFSC in 2009)",
+        "Voluntary Internship at Banco Santander Totta, Celas Coimbra"
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "id": "dados",
+      "category": "Data & Analytics",
+      "items": [
+        { "title": "Data Science and Analytical Intelligence", "detail": "300h", "year": "2026" },
+        { "title": "SQL – Foundations and Fundamentals", "detail": "", "year": "2025" },
+        { "title": "Power BI", "detail": "", "year": "2025" },
+        { "title": "Spreadsheets (Advanced Features)", "detail": "", "year": "2021" }
+      ]
+    },
+    {
+      "id": "projetos-qualidade",
+      "category": "Project Management & Quality",
+      "items": [
+        { "title": "ISTQB Certified Tester Foundation Level (CTFL)", "detail": "", "year": "2024" },
+        { "title": "Management Systems Auditing", "detail": "", "year": "2022" },
+        { "title": "Project Management", "detail": "WINNING Consulting", "year": "2021" }
+      ]
+    },
+    {
+      "id": "gestao-especializada",
+      "category": "Specialized Management",
+      "items": [
+        { "title": "Database Development", "detail": "", "year": "2022" },
+        { "title": "Management Control", "detail": "APEU-FEUC", "year": "2021" }
+      ]
+    },
+    {
+      "id": "relacionais",
+      "category": "Interpersonal Skills",
+      "items": [
+        { "title": "Team Management", "detail": "", "year": "2022" },
+        { "title": "Workplace Stress Management", "detail": "", "year": "2021" }
+      ]
+    }
+  ]
+}

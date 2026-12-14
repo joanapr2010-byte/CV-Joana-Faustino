@@ -12,7 +12,8 @@ import {
 import { Reveal } from './MotionPrimitives';
 import { InteractiveCard } from './InteractiveCard';
 import { MagneticDotGrid } from './MagneticDotGrid';
-import { academicQualifications, certificationGroups } from '../data/cvData';
+import { getCvData } from '../data/cvData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const academicAccents: ('coral' | 'aqua')[] = ['coral', 'aqua'];
 const academicIconText = ['text-[#FF8360]', 'text-[#3CDBD3]'];
@@ -46,6 +47,8 @@ function renderGroupIcon(id: string) {
 
 export function EducationSection() {
   const [selectedCategory, setSelectedCategory] = useState<string>('todas');
+  const { lang, t } = useLanguage();
+  const { academicQualifications, certificationGroups } = getCvData(lang);
 
   const displayedGroups =
     selectedCategory === 'todas'
@@ -64,10 +67,10 @@ export function EducationSection() {
           <div className="max-w-2xl mb-12">
             <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#3CDBD3] tracking-wide mb-2">
               <BookOpen className="w-4 h-4" />
-              <span>Formação</span>
+              <span>{t.education.sectionLabel}</span>
             </div>
             <h2 className="font-display text-3xl sm:text-[2.55rem] leading-[1.12] font-normal tracking-tight text-white text-balance">
-              Base académica sólida e atualização contínua em analítica e gestão.
+              {t.education.heading}
             </h2>
           </div>
         </Reveal>
@@ -90,7 +93,7 @@ export function EducationSection() {
                         }`}
                       >
                         <GraduationCap className="w-4 h-4 transition-transform duration-200 group-hover:scale-110" />
-                        <span>Habilitação Académica</span>
+                        <span>{t.education.degreeBadge}</span>
                       </span>
                       <span className="inline-flex items-center gap-1.5 font-mono tabular-nums text-xs text-[#C5D0CD]">
                         <Calendar className="w-3.5 h-3.5" />
@@ -129,12 +132,12 @@ export function EducationSection() {
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 mb-8">
               <div className="flex items-center gap-2.5">
                 <Award className="w-5 h-5 text-[#E8E288] shrink-0" />
-                <h3 className="text-xl font-medium text-white">Certificações e Formações</h3>
+                <h3 className="text-xl font-medium text-white">{t.education.certificationsTitle}</h3>
               </div>
 
               <div
                 role="group"
-                aria-label="Filtrar certificações por tema"
+                aria-label={t.education.filterAriaLabel}
                 className="flex flex-wrap items-center gap-1.5 p-1.5 bg-[#182523] border border-white/10 rounded-lg self-start lg:self-auto w-full lg:w-auto"
               >
                 <button
@@ -146,7 +149,7 @@ export function EducationSection() {
                       : 'text-[#C5D0CD] hover:text-white'
                   }`}
                 >
-                  Todas
+                  {t.education.allCategories}
                 </button>
                 {certificationGroups.map((group) => (
                   <button

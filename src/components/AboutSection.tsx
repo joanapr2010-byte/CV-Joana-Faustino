@@ -10,7 +10,8 @@ import {
 } from 'lucide-react';
 import { Reveal } from './MotionPrimitives';
 import { InteractiveCard } from './InteractiveCard';
-import { additionalInfo, focusPillars, profileInfo } from '../data/cvData';
+import { getCvData } from '../data/cvData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const pillarAccents: ('coral' | 'citron' | 'sage' | 'aqua')[] = [
   'coral',
@@ -55,6 +56,9 @@ function renderAdditionalIcon(index: number) {
 }
 
 export function AboutSection() {
+  const { lang, t } = useLanguage();
+  const { additionalInfo, focusPillars, profileInfo } = getCvData(lang);
+
   return (
     <section id="sobre" className="py-16 md:py-24 bg-[#F8F7F3] border-b border-[#E0E3DD]">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
@@ -64,7 +68,7 @@ export function AboutSection() {
             <Reveal>
               <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#1B6B65] tracking-wide mb-2">
                 <GraduationCap className="w-4 h-4" />
-                <span>Sobre mim</span>
+                <span>{t.about.sectionLabel}</span>
               </div>
               <h2 className="font-display text-3xl sm:text-[2.55rem] leading-[1.12] font-normal tracking-tight text-[#111918] text-balance mb-6">
                 {profileInfo.aboutTitle}
@@ -79,7 +83,7 @@ export function AboutSection() {
               {/* Additional Info cleanly separated by hairline */}
               <div className="mt-8 pt-6 border-t border-[#E0E3DD] space-y-3.5">
                 <h3 className="text-xs font-medium tracking-wide text-[#111918]">
-                  Percurso Complementar e Afiliações
+                  {t.about.complementaryTitle}
                 </h3>
                 <dl className="space-y-3 text-sm">
                   {additionalInfo.map((item, idx) => (

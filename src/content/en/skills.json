@@ -1,0 +1,71 @@
+{
+  "hardSkills": [
+    {
+      "name": "Advanced Excel",
+      "context": "Financial modeling, P&L analysis, and KPI reporting",
+      "iconName": "spreadsheet"
+    },
+    {
+      "name": "Power BI & Introductory SQL",
+      "context": "Data visualization, structured queries, and analytical intelligence",
+      "iconName": "database"
+    },
+    {
+      "name": "SAP & ERPs (IT area)",
+      "context": "Budget preparation and enterprise financial tracking",
+      "iconName": "layers"
+    },
+    {
+      "name": "Microsoft Project",
+      "context": "Strategic planning, schedule creation, and timeline control",
+      "iconName": "calendar"
+    },
+    {
+      "name": "English C1",
+      "context": "Fluent communication in international contexts, R&D, and client reporting",
+      "iconName": "globe"
+    },
+    {
+      "name": "KPI Definition & Monitoring",
+      "context": "Validation of financial and operational metrics for decision-making",
+      "iconName": "chart"
+    },
+    {
+      "name": "Financial Analysis & Reporting",
+      "context": "Reports for boards of directors, clients, and regulatory bodies",
+      "iconName": "file"
+    }
+  ],
+  "softSkills": [
+    {
+      "index": "01",
+      "name": "Continuous improvement",
+      "description": "Systematic review of processes, reporting quality, and control tools."
+    },
+    {
+      "index": "02",
+      "name": "Strategic planning",
+      "description": "Anticipating deviations, building schedules, and evaluating predictive financial impacts."
+    },
+    {
+      "index": "03",
+      "name": "Adaptability & Leadership",
+      "description": "Effective transition across diverse sectors with team coordination and training."
+    },
+    {
+      "index": "04",
+      "name": "Stakeholder collaboration",
+      "description": "Clear alignment across technical teams, executive boards, clients, and regulators."
+    },
+    {
+      "index": "05",
+      "name": "Organization & Method",
+      "description": "Documentary and financial rigor in regulated environments and multi-funded projects."
+    },
+    {
+      "index": "06",
+      "name": "Proactivity & Autonomy",
+      "description": "Ability to structure processes from scratch and take direct ownership of results."
+    }
+  ]
+}

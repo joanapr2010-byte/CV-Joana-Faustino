@@ -1,0 +1,78 @@
+{
+  "name": "Joana Faustino",
+  "kicker": "Management Control · Financial Analysis · Project Management",
+  "headlinePrefix": "From financial control to",
+  "headlineHighlight": "strategic execution",
+  "headlineSuffix": "of projects.",
+  "summary": "Economist graduated from FEUC with a Master's in Management from ISCTE-IUL, bringing solid experience across financial and budget control, R&D and software engineering project coordination, public procurement consulting, and operational management.",
+  "portraitUrl": "/assets/joana-portrait.jpg",
+  "portraitSubtitle": "ISCTE-IUL · FEUC",
+  "cvPdfUrl": "/assets/Joana_Faustino_CV_ATS_EN.pdf",
+  "email": "joanapr2010@gmail.com",
+  "phone": "912817229",
+  "phoneFormatted": "912 817 229",
+  "linkedinUrl": "https://www.linkedin.com/in/joana-patr%C3%ADcia-faustino/",
+  "aboutTitle": "Financial insight paired with operational execution.",
+  "aboutParagraphs": [
+    "My professional journey combines analytical rigor with practical business perspective. From international public procurement consulting in Luanda and five years leading Five Senses Hostel, to financial and operational project tracking at Critical Software, my focus has been turning financial and operational data into clear decisions.",
+    "More recently, I served as Financial Controller at ERSUC — delivering board reporting, SAP tri-annual budgeting, and ERSAR/APA regulatory compliance — and as Management Controller at ISISE-UC, overseeing administrative and financial management for PRR and Horizon Europe R&D projects."
+  ],
+  "proofStrip": [
+    {
+      "value": "2015 — 2025",
+      "label": "Continuous experience across management, finance, and PMO"
+    },
+    {
+      "value": "5 Sectors",
+      "label": "R&D, Environment, Technology, Hospitality, and Consulting"
+    },
+    {
+      "value": "SAP · Power BI · SQL",
+      "label": "Tools for financial control, reporting, and analytics"
+    },
+    {
+      "value": "English C1",
+      "label": "Communication with international clients and stakeholders"
+    }
+  ],
+  "focusPillars": [
+    {
+      "number": "01",
+      "title": "Management & Budget Control",
+      "summary": "Preparation and analysis of tri-annual budgets in SAP, financial KPI monitoring, P&L analysis, and regulatory compliance with ERSAR and APA."
+    },
+    {
+      "number": "02",
+      "title": "Project Management & PMO",
+      "summary": "Operational control of timelines, scope, costs, revenues, and targets; schedule creation with predictive financial impact analysis and client reporting."
+    },
+    {
+      "number": "03",
+      "title": "R&D Projects & Funding",
+      "summary": "Administrative and financial management of European and national R&D projects (PRR and Horizon Europe) with reporting on the UCgest platform."
+    },
+    {
+      "number": "04",
+      "title": "Leadership & Operations",
+      "summary": "Commercial and operational direction, team coordination and training, supplier negotiation, and public procurement management."
+    }
+  ],
+  "additionalInfo": [
+    {
+      "label": "Professional Affiliations",
+      "value": "Former member of BNI Top Negócios Coimbra"
+    },
+    {
+      "label": "Student Organizations",
+      "value": "Member of student associations (Economics Student Union 2008; AAC General Board 2006–2007)"
+    },
+    {
+      "label": "Specific Training",
+      "value": "Local Accommodation (AL) Course – Coimbra School of Hospitality and Tourism"
+    },
+    {
+      "label": "Driver's License",
+      "value": "Category B"
+    }
+  ]
+}

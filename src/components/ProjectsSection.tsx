@@ -1,11 +1,15 @@
 import { FolderKanban, ArrowUpRight, Calendar } from 'lucide-react';
 import { Reveal } from './MotionPrimitives';
 import { InteractiveCard } from './InteractiveCard';
-import { projects, projectsSectionMeta } from '../data/cvData';
+import { getCvData } from '../data/cvData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const cardAccents: ('coral' | 'aqua' | 'sage' | 'citron')[] = ['aqua', 'coral', 'sage', 'citron'];
 
 export function ProjectsSection() {
+  const { lang, t } = useLanguage();
+  const { projects, projectsSectionMeta } = getCvData(lang);
+
   if (projects.length === 0) {
     return null;
   }
@@ -73,7 +77,7 @@ export function ProjectsSection() {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 text-xs font-medium text-[#111918] hover:text-[#C24D2D] transition-colors"
                       >
-                        <span>Ver detalhe</span>
+                        <span>{t.projects.viewDetail}</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </a>
                     )}

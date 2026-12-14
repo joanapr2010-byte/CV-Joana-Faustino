@@ -1,0 +1,81 @@
+{
+  "items": [
+    {
+      "id": "isise-uc",
+      "role": "Management Controller",
+      "organization": "ISISE-UC",
+      "organizationDetail": "Institute for Sustainability and Innovation in Structural Engineering",
+      "period": "June 2025 – December 2025",
+      "category": "financas",
+      "categoryLabel": "Control & Finance",
+      "highlights": [
+        "Administrative and financial management of R&D projects (PRR and Horizon Europe)",
+        "Support and control of project management and reporting (UCgest Platform)",
+        "Logistical organization of scientific events and activities"
+      ],
+      "toolsOrContext": ["PRR", "Horizon Europe", "UCgest", "R&D"]
+    },
+    {
+      "id": "ersuc",
+      "role": "Financial Controller",
+      "organization": "ERSUC",
+      "organizationDetail": "Urban solid waste treatment and recovery company",
+      "period": "October 2024 – June 2025",
+      "category": "financas",
+      "categoryLabel": "Control & Finance",
+      "highlights": [
+        "Validate and monitor financial KPIs, ensuring accuracy and preparing financial and operational reports for the board of directors",
+        "Use tools such as SAP to contribute to the preparation and analysis of the tri-annual budget",
+        "Ensure compliance with ERSAR and APA regulations in prepared reports, aligning them with legal and environmental standards"
+      ],
+      "toolsOrContext": ["SAP", "Financial KPIs", "Tri-annual Budget", "ERSAR & APA"]
+    },
+    {
+      "id": "critical-software",
+      "role": "Project Management Assistant",
+      "organization": "Critical Software",
+      "organizationDetail": "",
+      "period": "September 2020 – October 2024",
+      "category": "projetos",
+      "categoryLabel": "Projects & Consulting",
+      "highlights": [
+        "Operational management controlling timelines, scope, and quality; financial management with analysis and control of costs, revenues, and targets",
+        "Strategic planning in schedule creation with predictive analysis of financial impacts",
+        "Performance reporting with development of performance and progress metrics for internal and client analysis",
+        "Use of required tools and templates for project tracking and control"
+      ],
+      "toolsOrContext": ["PMO", "Cost & Revenue Control", "Schedules", "Reporting"]
+    },
+    {
+      "id": "five-senses-hostel",
+      "role": "Manager",
+      "organization": "Five Senses Hostel",
+      "organizationDetail": "",
+      "period": "September 2015 – October 2020",
+      "category": "direcao",
+      "categoryLabel": "Leadership & Operations",
+      "highlights": [
+        "Budget management and P&L analysis",
+        "Commercial and marketing strategy",
+        "Ensure best practices in customer relations, maximizing customer satisfaction",
+        "People management (staff coordination and training, and supplier negotiation)"
+      ],
+      "toolsOrContext": ["P&L Analysis", "Commercial Strategy", "Team Management", "Suppliers"]
+    },
+    {
+      "id": "lbc-luanda",
+      "role": "Consultant",
+      "organization": "Leadership Business Consulting",
+      "organizationDetail": "Inov Contact Luanda",
+      "period": "February 2015 – August 2015",
+      "category": "projetos",
+      "categoryLabel": "Projects & Consulting",
+      "highlights": [
+        "Public Procurement consulting (notably for the Ministry of Industry)",
+        "Preparation of end-to-end public procurement processes at GEPE (Statistics Office) and IANORQ (Institute of Standardization and Quality)",
+        "Project support for INACOM and UNITEL"
+      ],
+      "toolsOrContext": ["Public Procurement", "GEPE & IANORQ", "INACOM & UNITEL"]
+    }
+  ]
+}

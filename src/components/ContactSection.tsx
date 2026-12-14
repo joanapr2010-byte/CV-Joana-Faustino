@@ -2,8 +2,9 @@ import { useState, FormEvent } from 'react';
 import { Mail, Phone, Linkedin, Download, Copy, Check, ArrowUpRight, Send } from 'lucide-react';
 import { Reveal } from './MotionPrimitives';
 import { MagneticDotGrid } from './MagneticDotGrid';
-import { profileInfo } from '../data/cvData';
+import { getCvData } from '../data/cvData';
 import { downloadAtsCvPdf } from '../utils/generateAtsCv';
+import { useLanguage } from '../i18n/LanguageContext';
 
 function copyTextFallback(text: string): boolean {
   try {
@@ -28,6 +29,8 @@ export function ContactSection() {
   const [message, setMessage] = useState('');
   const [formNotice, setFormNotice] = useState<string | null>(null);
   const [preparedMailto, setPreparedMailto] = useState<string | null>(null);
+  const { lang, t } = useLanguage();
+  const { profileInfo } = getCvData(lang);
 
   const handleCopy = async (text: string, field: 'email' | 'phone' | 'message') => {
     let success = false;
@@ -51,8 +54,11 @@ export function ContactSection() {
   };
 
   const buildMailtoHref = () => {
-    const composedSubject = subject.trim() || `Contacto profissional — ${senderName.trim()}`;
-    const composedBody = `Olá Joana,\n\n${message.trim()}\n\nCom os melhores cumprimentos,\n${senderName.trim()}`;
+    const composedSubject =
+      subject.trim() || `${t.contact.mailtoDefaultSubject} — ${senderName.trim()}`;
+    const composedBody = `${t.contact.mailtoGreeting}\n\n${message.trim()}\n\n${
+      t.contact.mailtoClosing
+    }\n${senderName.trim()}`;
     return `mailto:${profileInfo.email}?subject=${encodeURIComponent(
       composedSubject
     )}&body=${encodeURIComponent(composedBody)}`;
@@ -61,14 +67,14 @@ export function ContactSection() {
   const handleComposeSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!senderName.trim() || !message.trim()) {
-      setFormNotice('Por favor, indique o seu nome e a mensagem antes de prosseguir.');
+      setFormNotice(t.contact.validationError);
       setPreparedMailto(null);
       return;
     }
 
     const mailtoHref = buildMailtoHref();
     setPreparedMailto(mailtoHref);
-    setFormNotice('Mensagem preparada. A abrir o cliente de email ou utilize as opções abaixo.');
+    setFormNotice(t.contact.mailtoPrepared);
 
     const anchor = document.createElement('a');
     anchor.href = mailtoHref;
@@ -79,14 +85,16 @@ export function ContactSection() {
 
   const handleCopyMessage = async () => {
     if (!senderName.trim() || !message.trim()) {
-      setFormNotice('Preencha o seu nome e a mensagem para poder copiar o texto.');
+      setFormNotice(t.contact.copyMsgError);
       return;
     }
-    const text = `Para: ${profileInfo.email}\nAssunto: ${
-      subject.trim() || `Contacto profissional — ${senderName.trim()}`
-    }\n\nOlá Joana,\n\n${message.trim()}\n\nCom os melhores cumprimentos,\n${senderName.trim()}`;
+    const text = `${t.contact.mailtoToLabel}: ${profileInfo.email}\n${
+      t.contact.mailtoSubjectLabel
+    }: ${subject.trim() || `${t.contact.mailtoDefaultSubject} — ${senderName.trim()}`}\n\n${
+      t.contact.mailtoGreeting
+    }\n\n${message.trim()}\n\n${t.contact.mailtoClosing}\n${senderName.trim()}`;
     await handleCopy(text, 'message');
-    setFormNotice('Texto da mensagem copiado para a área de transferência.');
+    setFormNotice(t.contact.copyMsgSuccess);
   };
 
   return (
@@ -100,14 +108,13 @@ export function ContactSection() {
             <Reveal>
               <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#C24D2D] tracking-wide mb-2">
                 <Send className="w-4 h-4" />
-                <span>Contactos</span>
+                <span>{t.contact.sectionLabel}</span>
               </div>
               <h2 className="font-display text-3xl sm:text-[2.55rem] leading-[1.12] font-normal tracking-tight text-[#111918] text-balance mb-4">
-                Disponível para novos desafios e projetos.
+                {t.contact.heading}
               </h2>
               <p className="text-base font-normal leading-relaxed text-[#465350] mb-8">
-                Para oportunidades em controlo de gestão, análise financeira ou coordenação de
-                projetos, entre em contacto direto por email, telefone ou LinkedIn.
+                {t.contact.lead}
               </p>
 
               <div className="bg-white border border-[#E0E3DD] rounded-xl divide-y divide-[#E0E3DD]">
@@ -118,7 +125,7 @@ export function ContactSection() {
                       <Mail className="w-5 h-5 text-[#B93C19]" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs text-[#465350]">Email</div>
+                      <div className="text-xs text-[#465350]">{t.contact.emailLabel}</div>
                       <a
                         href={`mailto:${profileInfo.email}`}
                         className="text-sm font-semibold text-[#111918] hover:text-[#B93C19] truncate block transition-colors duration-150"
@@ -130,18 +137,18 @@ export function ContactSection() {
                   <button
                     type="button"
                     onClick={() => handleCopy(profileInfo.email, 'email')}
-                    aria-label="Copiar endereço de email"
+                    aria-label={t.contact.copyEmailAria}
                     className="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-2 text-xs font-medium text-[#111918] bg-[#F8F7F3] hover:bg-[#E8E288]/40 border border-[#E0E3DD] rounded-md transition-colors duration-150 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111918]"
                   >
                     {copiedField === 'email' ? (
                       <>
                         <Check className="w-3.5 h-3.5 text-[#1B6B65]" />
-                        <span>Copiado</span>
+                        <span>{t.contact.copiedBtn}</span>
                       </>
                     ) : (
                       <>
                         <Copy className="w-3.5 h-3.5" />
-                        <span>Copiar</span>
+                        <span>{t.contact.copyBtn}</span>
                       </>
                     )}
                   </button>
@@ -154,7 +161,7 @@ export function ContactSection() {
                       <Phone className="w-5 h-5 text-[#116964]" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs text-[#465350]">Telefone</div>
+                      <div className="text-xs text-[#465350]">{t.contact.phoneLabel}</div>
                       <a
                         href={`tel:+351${profileInfo.phone}`}
                         className="font-mono tabular-nums text-sm font-semibold text-[#111918] hover:text-[#116964] transition-colors duration-150"
@@ -166,18 +173,18 @@ export function ContactSection() {
                   <button
                     type="button"
                     onClick={() => handleCopy(profileInfo.phone, 'phone')}
-                    aria-label="Copiar número de telefone"
+                    aria-label={t.contact.copyPhoneAria}
                     className="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-2 text-xs font-medium text-[#111918] bg-[#F8F7F3] hover:bg-[#E8E288]/40 border border-[#E0E3DD] rounded-md transition-colors duration-150 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111918]"
                   >
                     {copiedField === 'phone' ? (
                       <>
                         <Check className="w-3.5 h-3.5 text-[#1B6B65]" />
-                        <span>Copiado</span>
+                        <span>{t.contact.copiedBtn}</span>
                       </>
                     ) : (
                       <>
                         <Copy className="w-3.5 h-3.5" />
-                        <span>Copiar</span>
+                        <span>{t.contact.copyBtn}</span>
                       </>
                     )}
                   </button>
@@ -195,9 +202,9 @@ export function ContactSection() {
                       <Linkedin className="w-5 h-5 text-[#226327]" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs text-[#465350]">Perfil Profissional</div>
+                      <div className="text-xs text-[#465350]">{t.contact.linkedinLabel}</div>
                       <div className="text-sm font-semibold text-[#111918] truncate">
-                        LinkedIn — Joana Patrícia Faustino
+                        {t.contact.linkedinTitle}
                       </div>
                     </div>
                   </div>
@@ -206,10 +213,15 @@ export function ContactSection() {
 
                 {/* PDF CV (ATS) */}
                 <a
-                  href={profileInfo.cvPdfUrl || '/assets/Joana_Faustino_CV_ATS.pdf'}
-                  download="Joana_Faustino_CV_ATS.pdf"
+                  href={
+                    profileInfo.cvPdfUrl ||
+                    (lang === 'en'
+                      ? '/assets/Joana_Faustino_CV_ATS_EN.pdf'
+                      : '/assets/Joana_Faustino_CV_ATS.pdf')
+                  }
+                  download={t.ats.filename}
                   onClick={(e) => {
-                    if (downloadAtsCvPdf()) {
+                    if (downloadAtsCvPdf(lang)) {
                       e.preventDefault();
                       setCopiedField('cv');
                       window.setTimeout(() => setCopiedField(null), 2600);
@@ -226,11 +238,9 @@ export function ContactSection() {
                       )}
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs text-[#465350]">Documento · Norma ATS</div>
+                      <div className="text-xs text-[#465350]">{t.contact.cvLabel}</div>
                       <div className="text-sm font-semibold text-[#111918] truncate">
-                        {copiedField === 'cv'
-                          ? 'CV ATS descarregado'
-                          : 'Descarregar Curriculum Vitae (PDF ATS)'}
+                        {copiedField === 'cv' ? t.contact.cvDownloaded : t.contact.cvTitle}
                       </div>
                     </div>
                   </div>
@@ -248,9 +258,9 @@ export function ContactSection() {
                 className="bg-white border border-[#E0E3DD] rounded-xl p-5 sm:p-8 space-y-5"
               >
                 <div>
-                  <h3 className="text-xl font-semibold text-[#111918]">Enviar mensagem</h3>
+                  <h3 className="text-xl font-semibold text-[#111918]">{t.contact.formTitle}</h3>
                   <p className="text-sm text-[#465350] mt-1">
-                    Preencha os campos abaixo para preparar um email direto para{' '}
+                    {t.contact.formLeadPrefix}{' '}
                     <span className="font-medium text-[#111918] break-all">
                       {profileInfo.email}
                     </span>
@@ -264,7 +274,7 @@ export function ContactSection() {
                       htmlFor="contact-name"
                       className="block text-xs font-medium text-[#111918] mb-1.5"
                     >
-                      O seu nome
+                      {t.contact.nameLabel}
                     </label>
                     <input
                       id="contact-name"
@@ -274,7 +284,7 @@ export function ContactSection() {
                         setSenderName(e.target.value);
                         if (formNotice) setFormNotice(null);
                       }}
-                      placeholder="Ex.: Maria Silva"
+                      placeholder={t.contact.namePlaceholder}
                       className="w-full min-h-[44px] px-3.5 py-2.5 text-sm text-[#111918] bg-[#F8F7F3] border border-[#D4D7D0] rounded-md focus:bg-white focus:border-[#111918] focus:outline-none transition-colors duration-150"
                     />
                   </div>
@@ -284,14 +294,14 @@ export function ContactSection() {
                       htmlFor="contact-subject"
                       className="block text-xs font-medium text-[#111918] mb-1.5"
                     >
-                      Assunto
+                      {t.contact.subjectLabel}
                     </label>
                     <input
                       id="contact-subject"
                       type="text"
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
-                      placeholder="Ex.: Oportunidade em Controlo de Gestão"
+                      placeholder={t.contact.subjectPlaceholder}
                       className="w-full min-h-[44px] px-3.5 py-2.5 text-sm text-[#111918] bg-[#F8F7F3] border border-[#D4D7D0] rounded-md focus:bg-white focus:border-[#111918] focus:outline-none transition-colors duration-150"
                     />
                   </div>
@@ -302,7 +312,7 @@ export function ContactSection() {
                     htmlFor="contact-message"
                     className="block text-xs font-medium text-[#111918] mb-1.5"
                   >
-                    Mensagem
+                    {t.contact.messageLabel}
                   </label>
                   <textarea
                     id="contact-message"
@@ -312,7 +322,7 @@ export function ContactSection() {
                       setMessage(e.target.value);
                       if (formNotice) setFormNotice(null);
                     }}
-                    placeholder="Escreva a sua mensagem ou proposta de reunião..."
+                    placeholder={t.contact.messagePlaceholder}
                     className="w-full px-3.5 py-2.5 text-sm text-[#111918] bg-[#F8F7F3] border border-[#D4D7D0] rounded-md focus:bg-white focus:border-[#111918] focus:outline-none transition-colors duration-150 resize-y"
                   />
                 </div>
@@ -328,7 +338,7 @@ export function ContactSection() {
                         href={preparedMailto}
                         className="inline-flex items-center gap-1 underline font-semibold text-[#111918]"
                       >
-                        <span>Abrir ligação mailto manualmente</span>
+                        <span>{t.contact.mailtoFallbackLink}</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </a>
                     )}
@@ -341,7 +351,7 @@ export function ContactSection() {
                     className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 text-sm font-semibold text-[#111918] bg-[#FF8360] hover:bg-[#3CDBD3] rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111918]"
                   >
                     <Mail className="w-4 h-4" />
-                    <span>Abrir no cliente de email</span>
+                    <span>{t.contact.submitBtn}</span>
                   </button>
 
                   <button
@@ -352,12 +362,12 @@ export function ContactSection() {
                     {copiedField === 'message' ? (
                       <>
                         <Check className="w-4 h-4 text-[#1B6B65]" />
-                        <span>Mensagem copiada</span>
+                        <span>{t.contact.copiedMsgBtn}</span>
                       </>
                     ) : (
                       <>
                         <Copy className="w-4 h-4" />
-                        <span>Copiar mensagem</span>
+                        <span>{t.contact.copyMsgBtn}</span>
                       </>
                     )}
                   </button>

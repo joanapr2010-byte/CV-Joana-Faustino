@@ -1,8 +1,16 @@
-import profileJson from '../content/profile.json';
-import experienceJson from '../content/experience.json';
-import educationJson from '../content/education.json';
-import skillsJson from '../content/skills.json';
-import projectsJson from '../content/projects.json';
+import profilePt from '../content/profile.json';
+import experiencePt from '../content/experience.json';
+import educationPt from '../content/education.json';
+import skillsPt from '../content/skills.json';
+import projectsPt from '../content/projects.json';
+
+import profileEn from '../content/en/profile.json';
+import experienceEn from '../content/en/experience.json';
+import educationEn from '../content/en/education.json';
+import skillsEn from '../content/en/skills.json';
+import projectsEn from '../content/en/projects.json';
+
+import type { Language } from '../i18n/LanguageContext';
 
 export interface ExperienceItem {
   id: string;
@@ -79,54 +87,87 @@ function normalizeAssetPath(pathValue?: string): string {
   return `/${pathValue}`;
 }
 
-export const profileInfo = {
-  ...profileJson,
-  portraitUrl: normalizeAssetPath(profileJson.portraitUrl),
-  cvPdfUrl: normalizeAssetPath(profileJson.cvPdfUrl),
-  headline: [
-    profileJson.headlinePrefix,
-    profileJson.headlineHighlight,
-    profileJson.headlineSuffix,
-  ]
-    .filter(Boolean)
-    .join(' '),
-};
+function buildDataset(
+  pJson: typeof profilePt,
+  expJson: typeof experiencePt,
+  eduJson: typeof educationPt,
+  skJson: typeof skillsPt,
+  projJson: typeof projectsPt
+) {
+  const profileInfo = {
+    ...pJson,
+    portraitUrl: normalizeAssetPath(pJson.portraitUrl),
+    cvPdfUrl: normalizeAssetPath(pJson.cvPdfUrl),
+    headline: [pJson.headlinePrefix, pJson.headlineHighlight, pJson.headlineSuffix]
+      .filter(Boolean)
+      .join(' '),
+  };
 
-export const proofStrip = profileJson.proofStrip;
-export const focusPillars = profileJson.focusPillars;
-export const additionalInfo: AdditionalInfoItem[] = profileJson.additionalInfo;
+  const experiences: ExperienceItem[] = expJson.items.map((item) => ({
+    ...item,
+    category: item.category as ExperienceItem['category'],
+    organizationDetail: item.organizationDetail || undefined,
+  }));
 
-export const experiences: ExperienceItem[] = experienceJson.items.map((item) => ({
-  ...item,
-  category: item.category as ExperienceItem['category'],
-  organizationDetail: item.organizationDetail || undefined,
-}));
+  const academicQualifications: AcademicItem[] = eduJson.academic;
 
-export const academicQualifications: AcademicItem[] = educationJson.academic;
-
-export const certificationGroups: CertificationGroup[] = educationJson.certifications.map(
-  (group) => ({
+  const certificationGroups: CertificationGroup[] = eduJson.certifications.map((group) => ({
     ...group,
     items: group.items.map((cert) => ({
       ...cert,
       detail: cert.detail || undefined,
     })),
-  })
-);
+  }));
 
-export const hardSkills: HardSkillItem[] = skillsJson.hardSkills.map((skill) => ({
-  ...skill,
-  iconName: skill.iconName as HardSkillItem['iconName'],
-}));
+  const hardSkills: HardSkillItem[] = skJson.hardSkills.map((skill) => ({
+    ...skill,
+    iconName: skill.iconName as HardSkillItem['iconName'],
+  }));
 
-export const softSkills: SoftSkillItem[] = skillsJson.softSkills;
+  const softSkills: SoftSkillItem[] = skJson.softSkills;
 
-export const projectsSectionMeta = {
-  sectionTitle: projectsJson.sectionTitle,
-  sectionHeading: projectsJson.sectionHeading,
-};
+  const projectsSectionMeta = {
+    sectionTitle: projJson.sectionTitle,
+    sectionHeading: projJson.sectionHeading,
+  };
 
-export const projects: ProjectItem[] = (projectsJson.items as ProjectItem[]).map((item) => ({
-  ...item,
-  image: item.image ? normalizeAssetPath(item.image) : undefined,
-}));
+  const projects: ProjectItem[] = (projJson.items as ProjectItem[]).map((item) => ({
+    ...item,
+    image: item.image ? normalizeAssetPath(item.image) : undefined,
+  }));
+
+  return {
+    profileInfo,
+    proofStrip: pJson.proofStrip,
+    focusPillars: pJson.focusPillars,
+    additionalInfo: pJson.additionalInfo as AdditionalInfoItem[],
+    experiences,
+    academicQualifications,
+    certificationGroups,
+    hardSkills,
+    softSkills,
+    projectsSectionMeta,
+    projects,
+  };
+}
+
+const ptData = buildDataset(profilePt, experiencePt, educationPt, skillsPt, projectsPt);
+const enData = buildDataset(profileEn, experienceEn, educationEn, skillsEn, projectsEn);
+
+export function getCvData(lang: Language) {
+  return lang === 'en' ? enData : ptData;
+}
+
+export const {
+  profileInfo,
+  proofStrip,
+  focusPillars,
+  additionalInfo,
+  experiences,
+  academicQualifications,
+  certificationGroups,
+  hardSkills,
+  softSkills,
+  projectsSectionMeta,
+  projects,
+} = ptData;

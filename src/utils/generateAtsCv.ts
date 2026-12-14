@@ -1,13 +1,6 @@
 import { jsPDF } from 'jspdf';
-import {
-  profileInfo,
-  experiences,
-  academicQualifications,
-  certificationGroups,
-  hardSkills,
-  softSkills,
-  additionalInfo,
-} from '../data/cvData';
+import { getCvData } from '../data/cvData';
+import { getUiDictionary, Language } from '../i18n/LanguageContext';
 
 function sanitizeForAts(text: string): string {
   return text
@@ -16,7 +9,18 @@ function sanitizeForAts(text: string): string {
     .replace(/[–—]/g, '-');
 }
 
-export function buildAtsCvDocument(): jsPDF {
+export function buildAtsCvDocument(lang: Language = 'pt'): jsPDF {
+  const {
+    profileInfo,
+    experiences,
+    academicQualifications,
+    certificationGroups,
+    hardSkills,
+    softSkills,
+    additionalInfo,
+  } = getCvData(lang);
+  const { ats } = getUiDictionary(lang);
+
   const doc = new jsPDF({
     orientation: 'portrait',
     unit: 'mm',
@@ -25,11 +29,13 @@ export function buildAtsCvDocument(): jsPDF {
   });
 
   doc.setProperties({
-    title: 'Joana Faustino - Curriculum Vitae (ATS)',
-    subject: 'Curriculum Vitae - Controlo de Gestão, Análise Financeira e Gestão de Projetos',
-    author: 'Joana Faustino',
+    title: `${profileInfo.name} - ${ats.titleSuffix}`,
+    subject: ats.subjectDoc,
+    author: profileInfo.name,
     keywords:
-      'Controlo de Gestão, Controller Financeiro, Gestão de Projetos, PMO, SAP, Power BI, SQL, PRR, Horizonte Europa',
+      lang === 'en'
+        ? 'Management Control, Financial Controller, Project Management, PMO, SAP, Power BI, SQL, Horizon Europe'
+        : 'Controlo de Gestão, Controller Financeiro, Gestão de Projetos, PMO, SAP, Power BI, SQL, PRR, Horizonte Europa',
   });
 
   const pageWidth = 210;
@@ -117,14 +123,14 @@ export function buildAtsCvDocument(): jsPDF {
     cursorY += 0.8;
   };
 
-  // --- CABEÇALHO ATS (Texto linear no corpo da página 1) ---
+  // --- CABEÇALHO ATS ---
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(18);
   doc.setTextColor(17, 24, 39);
   doc.text(sanitizeForAts(profileInfo.name.toUpperCase()), marginX, cursorY);
   cursorY += 6;
 
-  addWrappedParagraph('Controlo de Gestão | Análise Financeira | Gestão de Projetos', {
+  addWrappedParagraph(profileInfo.kicker.replace(/·/g, '|'), {
     fontSize: 10.5,
     fontStyle: 'bold',
     color: [55, 65, 81],
@@ -133,7 +139,7 @@ export function buildAtsCvDocument(): jsPDF {
   });
 
   addWrappedParagraph(
-    `Email: ${profileInfo.email} | Telefone: ${profileInfo.phoneFormatted} | LinkedIn: ${decodeURIComponent(
+    `${ats.emailLabel}: ${profileInfo.email} | ${ats.phoneLabel}: ${profileInfo.phoneFormatted} | LinkedIn: ${decodeURIComponent(
       profileInfo.linkedinUrl
     )}`,
     {
@@ -146,7 +152,7 @@ export function buildAtsCvDocument(): jsPDF {
   );
 
   // --- RESUMO PROFISSIONAL ---
-  addSectionHeading('RESUMO PROFISSIONAL');
+  addSectionHeading(ats.summaryHeading);
   addWrappedParagraph(profileInfo.summary, {
     fontSize: 9.8,
     lineHeight: 4.5,
@@ -154,7 +160,7 @@ export function buildAtsCvDocument(): jsPDF {
   });
 
   // --- EXPERIÊNCIA PROFISSIONAL ---
-  addSectionHeading('EXPERIÊNCIA PROFISSIONAL');
+  addSectionHeading(ats.experienceHeading);
   for (const exp of experiences) {
     ensureSpace(18);
     const orgLine = exp.organizationDetail
@@ -184,7 +190,7 @@ export function buildAtsCvDocument(): jsPDF {
   }
 
   // --- HABILITAÇÕES ACADÉMICAS ---
-  addSectionHeading('HABILITAÇÕES ACADÉMICAS');
+  addSectionHeading(ats.educationHeading);
   for (const edu of academicQualifications) {
     ensureSpace(14);
     addWrappedParagraph(`${edu.degree} | ${edu.institution} | ${edu.date}`, {
@@ -202,7 +208,7 @@ export function buildAtsCvDocument(): jsPDF {
   }
 
   // --- CERTIFICAÇÕES E FORMAÇÕES ---
-  addSectionHeading('CERTIFICAÇÕES E FORMAÇÕES');
+  addSectionHeading(ats.certificationsHeading);
   for (const group of certificationGroups) {
     const formattedItems = group.items
       .map((item) =>
@@ -216,7 +222,7 @@ export function buildAtsCvDocument(): jsPDF {
   cursorY += 1.5;
 
   // --- COMPETÊNCIAS ---
-  addSectionHeading('COMPETÊNCIAS');
+  addSectionHeading(ats.skillsHeading);
   const hardSkillsText = hardSkills.map((s) => s.name).join('; ');
   const softSkillsText = softSkills.map((s) => s.name).join('; ');
 
@@ -232,7 +238,7 @@ export function buildAtsCvDocument(): jsPDF {
   });
 
   // --- INFORMAÇÕES ADICIONAIS ---
-  addSectionHeading('INFORMAÇÕES ADICIONAIS');
+  addSectionHeading(ats.additionalHeading);
   for (const info of additionalInfo) {
     addBulletLine(`${info.label}: ${info.value}`);
   }
@@ -242,16 +248,17 @@ export function buildAtsCvDocument(): jsPDF {
 
 export const ATS_CV_FILENAME = 'Joana_Faustino_CV_ATS.pdf';
 
-export function downloadAtsCvPdf(): boolean {
+export function downloadAtsCvPdf(lang: Language = 'pt'): boolean {
   try {
-    const doc = buildAtsCvDocument();
+    const doc = buildAtsCvDocument(lang);
+    const { ats } = getUiDictionary(lang);
     const blob = doc.output('blob');
     const pdfBlob = new Blob([blob], { type: 'application/pdf' });
     const url = URL.createObjectURL(pdfBlob);
 
     const link = document.createElement('a');
     link.href = url;
-    link.download = ATS_CV_FILENAME;
+    link.download = ats.filename;
     link.rel = 'noopener';
     document.body.appendChild(link);
     link.click();
